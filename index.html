@@ -9,17 +9,17 @@
   <title>マイ・アーカイブ 📖 手書きノート索引</title>
   <style>
     :root {
-      --bg-dark: #12141c;
-      --bg-card: #1c2030;
-      --bg-card-light: #252a3f;
-      --text-main: #f1f3f9;
-      --text-muted: #9ba4b4;
-      --primary: #e5a93c;
-      --primary-hover: #f5bc54;
-      --accent-red: #d9455f;
-      --accent-green: #2ecc71;
-      --accent-blue: #3498db;
-      --border-color: #2c334d;
+      --bg-dark: #1a1216;
+      --bg-card: #f5ecd7;
+      --bg-card-light: #efe3c8;
+      --text-main: #241916;
+      --text-muted: #6c5a52;
+      --primary: #d9a441;
+      --primary-hover: #ecc062;
+      --accent-red: #a8283a;
+      --accent-green: #2e6f4e;
+      --accent-blue: #2f5d8a;
+      --border-color: #8f6b2b;
     }
 
     * {
@@ -32,7 +32,7 @@
 
     body {
       background-color: var(--bg-dark);
-      color: var(--text-main);
+      color: #f6eedc;
       font-size: 14px;
       line-height: 1.5;
       padding-bottom: 75px;
@@ -42,9 +42,9 @@
 
     /* ヘッダー */
     header {
-      background: linear-gradient(135deg, #181c2b 0%, #0f121d 100%);
+      background: linear-gradient(135deg, #3c141d 0%, #1b0c12 100%);
       padding: 16px 16px 12px;
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 2px solid var(--primary);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -67,7 +67,7 @@
 
     .header-title-area p {
       font-size: 11px;
-      color: var(--text-muted);
+      color: #e4d4b7;
       margin-top: 2px;
     }
 
@@ -76,8 +76,8 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(229, 169, 60, 0.1);
-      border: 1px solid rgba(229, 169, 60, 0.25);
+      background: rgba(217, 164, 65, 0.14);
+      border: 1px solid rgba(217, 164, 65, 0.55);
       padding: 4px 10px 4px 6px;
       border-radius: 20px;
       cursor: pointer;
@@ -106,13 +106,13 @@
     .quick-stats {
       display: flex;
       justify-content: space-between;
-      background: rgba(28, 32, 48, 0.6);
+      background: rgba(245, 236, 215, 0.12);
       border-radius: 8px;
       padding: 6px 12px;
       margin-top: 10px;
       font-size: 11px;
-      color: var(--text-muted);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: #efe3c8;
+      border: 1px dashed rgba(217, 164, 65, 0.65);
     }
 
     .quick-stats span strong {
@@ -126,8 +126,8 @@
       left: 0;
       right: 0;
       height: 64px;
-      background: #141724;
-      border-top: 1px solid var(--border-color);
+      background: #240e15;
+      border-top: 2px solid var(--primary);
       display: flex;
       justify-content: space-around;
       align-items: center;
@@ -139,7 +139,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      color: var(--text-muted);
+      color: #cbb899;
       font-size: 10px;
       text-decoration: none;
       cursor: pointer;
@@ -180,7 +180,7 @@
     .search-input-wrapper input {
       width: 100%;
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      border: 1.5px solid var(--border-color);
       border-radius: 8px;
       padding: 10px 12px 10px 34px;
       color: var(--text-main);
@@ -213,9 +213,9 @@
     }
 
     .pill {
-      background: var(--bg-card);
+      background: #2f151d;
       border: 1px solid var(--border-color);
-      color: var(--text-muted);
+      color: #f3e8d2;
       padding: 6px 12px;
       border-radius: 16px;
       font-size: 12px;
@@ -225,7 +225,7 @@
 
     .pill.active {
       background: var(--primary);
-      color: #12141c;
+      color: #24140c;
       font-weight: 700;
       border-color: var(--primary);
     }
@@ -239,9 +239,11 @@
 
     .work-card {
       background: var(--bg-card);
+      color: var(--text-main);
       border-radius: 10px;
       padding: 12px;
-      border: 1px solid var(--border-color);
+      border: 1.5px solid var(--border-color);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -267,13 +269,13 @@
       font-weight: bold;
     }
 
-    .badge.type-movie { background: rgba(52, 152, 219, 0.15); color: #5dade2; }
-    .badge.type-anime { background: rgba(155, 89, 182, 0.15); color: #c39bd3; }
-    .badge.type-drama { background: rgba(230, 126, 34, 0.15); color: #f5b041; }
+    .badge.type-movie { background: rgba(47, 93, 138, 0.16); color: #244b73; }
+    .badge.type-anime { background: rgba(118, 56, 128, 0.16); color: #672b72; }
+    .badge.type-drama { background: rgba(179, 98, 28, 0.16); color: #8c4810; }
 
-    .badge.status-todo { background: rgba(243, 156, 18, 0.2); color: #f39c12; }
-    .badge.status-watching { background: rgba(52, 152, 219, 0.2); color: #3498db; }
-    .badge.status-done { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+    .badge.status-todo { background: rgba(189, 123, 16, 0.2); color: #8f5806; }
+    .badge.status-watching { background: rgba(47, 93, 138, 0.2); color: #244b73; }
+    .badge.status-done { background: rgba(46, 111, 78, 0.2); color: #1f5439; }
 
     .card-title {
       font-size: 15px;
@@ -283,7 +285,7 @@
     }
 
     .stars {
-      color: var(--primary);
+      color: #b77916;
       font-size: 12px;
       display: flex;
       align-items: center;
@@ -291,9 +293,9 @@
     }
 
     .notebook-tag {
-      background: rgba(229, 169, 60, 0.12);
-      border: 1px dashed rgba(229, 169, 60, 0.4);
-      color: var(--primary);
+      background: rgba(217, 164, 65, 0.18);
+      border: 1px dashed #9b6e1d;
+      color: #6b470c;
       font-size: 11px;
       padding: 2px 8px;
       border-radius: 4px;
@@ -318,8 +320,8 @@
     }
 
     .tag-item {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-muted);
+      background: rgba(36, 25, 22, 0.08);
+      color: #5b4942;
       font-size: 10px;
       padding: 2px 6px;
       border-radius: 3px;
@@ -327,18 +329,18 @@
 
     .card-comment {
       font-size: 12px;
-      color: #cbd5e1;
-      background: rgba(0, 0, 0, 0.15);
+      color: #3a2b25;
+      background: rgba(255, 250, 238, 0.72);
       padding: 6px 8px;
       border-radius: 6px;
-      border-left: 2px solid var(--primary);
+      border-left: 3px solid var(--accent-red);
     }
 
     .card-actions {
       display: flex;
       justify-content: flex-end;
       gap: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-top: 1px dashed rgba(36, 25, 22, 0.22);
       padding-top: 8px;
       margin-top: 2px;
     }
@@ -355,7 +357,7 @@
     }
 
     .action-btn:hover {
-      color: var(--primary);
+      color: var(--accent-red);
     }
 
     /* カレンダー ＆ 統計 */
@@ -364,16 +366,17 @@
       justify-content: space-between;
       align-items: center;
       background: var(--bg-card);
+      color: var(--text-main);
       padding: 10px 14px;
       border-radius: 8px;
       margin-bottom: 12px;
-      border: 1px solid var(--border-color);
+      border: 1.5px solid var(--border-color);
     }
 
     .year-btn {
-      background: var(--bg-dark);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
+      background: #3c141d;
+      border: 1px solid var(--primary);
+      color: #f6eedc;
       padding: 4px 10px;
       border-radius: 6px;
       font-size: 12px;
@@ -383,7 +386,7 @@
     .year-title {
       font-weight: bold;
       font-size: 16px;
-      color: var(--primary);
+      color: #7c4c0b;
     }
 
     .stats-summary-grid {
@@ -395,7 +398,8 @@
 
     .stat-mini-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-color);
       border-radius: 8px;
       padding: 10px;
       text-align: center;
@@ -404,7 +408,7 @@
     .stat-mini-card .val {
       font-size: 20px;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--accent-red);
       margin: 2px 0;
     }
 
@@ -416,7 +420,8 @@
     /* カレンダー本体 */
     .cal-container {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-color);
       border-radius: 10px;
       padding: 12px;
       margin-bottom: 14px;
@@ -430,9 +435,9 @@
     }
 
     .cal-nav button {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
+      background: #3c141d;
+      border: 1px solid var(--primary);
+      color: #f6eedc;
       padding: 4px 10px;
       border-radius: 6px;
       cursor: pointer;
@@ -460,45 +465,48 @@
       align-items: center;
       font-size: 11px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(36, 25, 22, 0.05);
       cursor: pointer;
       position: relative;
     }
 
     .cal-day.other-month {
-      opacity: 0.25;
+      opacity: 0.3;
     }
 
     .cal-day.today {
-      border: 1.5px solid var(--primary);
+      border: 1.5px solid var(--accent-red);
       font-weight: bold;
     }
 
     .cal-day.selected {
-      background: rgba(229, 169, 60, 0.2);
-      color: var(--primary);
+      background: rgba(217, 164, 65, 0.35);
+      color: var(--text-main);
+      font-weight: bold;
     }
 
     .cal-dot-indicator {
       width: 4px;
       height: 4px;
       border-radius: 50%;
-      background: var(--primary);
+      background: var(--accent-red);
       position: absolute;
       bottom: 3px;
     }
 
     .cal-day-details {
-      background: rgba(28, 32, 48, 0.8);
+      background: var(--bg-card);
+      color: var(--text-main);
       border-radius: 8px;
       padding: 10px;
       margin-bottom: 14px;
-      border-left: 3px solid var(--primary);
+      border-left: 3px solid var(--accent-red);
     }
 
     .month-chart-box {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-color);
       border-radius: 10px;
       padding: 12px;
     }
@@ -512,14 +520,14 @@
     }
 
     .month-lbl { width: 32px; color: var(--text-muted); }
-    .month-bar-outer { flex: 1; height: 8px; background: rgba(255, 255, 255, 0.05); border-radius: 4px; overflow: hidden; }
-    .month-bar-inner { height: 100%; background: var(--primary); border-radius: 4px; transition: width 0.3s; }
-    .month-count { width: 24px; text-align: right; color: var(--primary); font-weight: bold; }
+    .month-bar-outer { flex: 1; height: 8px; background: rgba(36, 25, 22, 0.12); border-radius: 4px; overflow: hidden; }
+    .month-bar-inner { height: 100%; background: var(--accent-red); border-radius: 4px; transition: width 0.3s; }
+    .month-count { width: 24px; text-align: right; color: var(--accent-red); font-weight: bold; }
 
     /* ルーレットタブ */
     .roulette-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      background: linear-gradient(180deg, #3b131d 0%, #240d13 100%);
+      border: 2px solid var(--primary);
       border-radius: 12px;
       padding: 24px 16px;
       text-align: center;
@@ -548,13 +556,13 @@
     }
 
     .guriguri-speech {
-      background: rgba(229, 169, 60, 0.12);
-      border: 1px solid rgba(229, 169, 60, 0.3);
+      background: var(--bg-card);
+      border: 1.5px solid var(--primary);
       padding: 8px 14px;
       border-radius: 12px;
       font-size: 12px;
       max-width: 260px;
-      color: #fff;
+      color: var(--text-main);
       position: relative;
     }
 
@@ -563,27 +571,27 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: #12141c;
+      background: var(--bg-card);
       border-radius: 10px;
       margin: 16px 0;
       border: 2px solid var(--primary);
       font-size: 18px;
       font-weight: bold;
-      color: var(--primary);
+      color: var(--text-main);
       overflow: hidden;
       position: relative;
     }
 
     .btn-spin {
       background: linear-gradient(135deg, var(--primary) 0%, #b88022 100%);
-      color: #12141c;
+      color: #24140c;
       border: none;
       padding: 12px 28px;
       font-size: 14px;
       font-weight: bold;
       border-radius: 24px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(229, 169, 60, 0.3);
+      box-shadow: 0 4px 12px rgba(217, 164, 65, 0.35);
     }
 
     .btn-spin:disabled {
@@ -603,14 +611,15 @@
     }
 
     .modal-content {
-      background: #181c2b;
+      background: var(--bg-card);
+      color: var(--text-main);
       border-top-left-radius: 16px;
       border-top-right-radius: 16px;
       width: 100%;
       max-height: 85vh;
       overflow-y: auto;
       padding: 18px;
-      border-top: 1px solid var(--border-color);
+      border-top: 2px solid var(--primary);
     }
 
     .form-group {
@@ -627,7 +636,7 @@
 
     .form-group input, .form-group select, .form-group textarea {
       width: 100%;
-      background: var(--bg-card);
+      background: #fffaf0;
       border: 1px solid var(--border-color);
       border-radius: 6px;
       padding: 8px 10px;
@@ -637,7 +646,7 @@
 
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: var(--accent-red);
     }
 
     .form-row {
@@ -654,8 +663,8 @@
 
     .btn-primary {
       flex: 1;
-      background: var(--primary);
-      color: #12141c;
+      background: var(--accent-red);
+      color: #fff6e5;
       border: none;
       padding: 10px;
       border-radius: 6px;
@@ -666,7 +675,7 @@
 
     .btn-secondary {
       flex: 1;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(36, 25, 22, 0.12);
       color: var(--text-main);
       border: 1px solid var(--border-color);
       padding: 10px;
@@ -684,21 +693,22 @@
       width: 52px;
       height: 52px;
       background: var(--primary);
-      color: #12141c;
+      color: #24140c;
       border-radius: 50%;
       display: flex;
       justify-content: center;
       align-items: center;
-      box-shadow: 0 4px 12px rgba(229, 169, 60, 0.4);
+      box-shadow: 0 4px 12px rgba(217, 164, 65, 0.45);
       z-index: 999;
       cursor: pointer;
-      border: none;
+      border: 2px solid #fff2d6;
     }
 
     /* 設定エリア */
     .settings-group {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-color);
       border-radius: 10px;
       padding: 12px;
       margin-bottom: 12px;
@@ -707,15 +717,15 @@
     .settings-title {
       font-size: 13px;
       font-weight: bold;
-      color: var(--primary);
+      color: var(--accent-red);
       margin-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px dashed rgba(36, 25, 22, 0.25);
       padding-bottom: 6px;
     }
 
     .settings-btn {
       width: 100%;
-      background: rgba(255, 255, 255, 0.04);
+      background: #fffaf0;
       border: 1px solid var(--border-color);
       color: var(--text-main);
       padding: 8px 12px;
@@ -739,7 +749,7 @@
       <div class="guriguri-avatar-box" onclick="guriguriTalk()">
         <!-- イラストファイル名を指定 -->
         <img src="cinema.JPG" alt="グリグリ" class="guriguri-img" id="header-guriguri-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22><circle cx=%2228%22 cy=%2228%22 r=%2228%22 fill=%22%23e5a93c%22/></svg>'">
-        <div class="guriguri-bubble" id="guriguri-status">いらっしゃい！</div>
+        <div class="guriguri-bubble" id="guriguri-status">いらっしゃいにゃ！</div>
       </div>
     </div>
     <div class="quick-stats">
@@ -811,7 +821,7 @@
 
     <!-- 選択した日の作品詳細 -->
     <div class="cal-day-details" id="cal-day-details-box" style="display: none;">
-      <h4 style="font-size: 12px; color: var(--primary); margin-bottom: 6px;" id="selected-day-title">12月22日の鑑賞記録</h4>
+      <h4 style="font-size: 12px; color: var(--accent-red); margin-bottom: 6px;" id="selected-day-title">12月22日の鑑賞記録</h4>
       <div id="selected-day-works"></div>
     </div>
 
@@ -828,7 +838,7 @@
       <div class="roulette-guriguri">
         <img src="cajino.JPG" alt="グリグリ" class="guriguri-big-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22147%22 height=%22147%22><circle cx=%2273.5%22 cy=%2273.5%22 r=%2273.5%22 fill=%22%23e5a93c%22/></svg>'">
         <div class="guriguri-speech" id="roulette-speech">
-          「観たい」リストから、今日の1本をルーレットで選んじゃいます！
+          「観たい」リストから、今日の1本をルーレットで選んじゃうにゃ！
         </div>
       </div>
 
@@ -837,7 +847,7 @@
       </div>
 
       <button class="btn-spin" id="btn-spin" onclick="spinRoulette()">ルーレットを回す！</button>
-      <div id="roulette-result-detail" style="margin-top: 14px; font-size: 12px; color: var(--text-muted);"></div>
+      <div id="roulette-result-detail" style="margin-top: 14px; font-size: 12px; color: #e4d4b7;"></div>
     </div>
   </main>
 
@@ -847,7 +857,7 @@
       <div class="settings-title">データ管理</div>
       <button class="settings-btn" onclick="exportData()">📤 データをエクスポート (JSON保存)</button>
       <button class="settings-btn" onclick="importData()">📥 データをインポート (読み込み)</button>
-      <button class="settings-btn" onclick="loadSampleData()" style="color: var(--primary);">✨ サンプルデータを読み込む</button>
+      <button class="settings-btn" onclick="loadSampleData()" style="color: var(--accent-red);">✨ サンプルデータを読み込む</button>
       <button class="settings-btn" onclick="clearAllData()" style="color: var(--accent-red);">⚠️ 全データを消去する</button>
     </div>
 
@@ -864,7 +874,7 @@
   <!-- 追加・編集モーダル -->
   <div class="modal" id="work-modal">
     <div class="modal-content">
-      <h3 id="modal-title" style="font-size: 16px; margin-bottom: 12px; color: var(--primary);">作品を登録</h3>
+      <h3 id="modal-title" style="font-size: 16px; margin-bottom: 12px; color: var(--accent-red);">作品を登録</h3>
       <input type="hidden" id="form-id">
 
       <div class="form-group">
@@ -971,14 +981,14 @@
     let selectedCalDateStr = null;
 
     const guriguriQuotes = [
-      "いらっしゃい！今日は何観る？",
-      "手書きノート、進んでる？",
-      "映画館のポップコーン、美味しいよね🍿",
-      "観たい作品、いっぱいあるね！",
-      "ノートのVol.1はもう埋まった？",
-      "今日もお疲れ様！1本ゆっくり観る？",
-      "今年は何本観られるかなー！",
-      "迷ったらルーレット回してみてね！"
+      "いらっしゃいにゃ！今日は何観るにゃ？",
+      "手書きノート、進んでるにゃ？",
+      "映画館のポップコーン、美味しいよねにゃ🍿",
+      "観たい作品、いっぱいあるねにゃ！",
+      "ノートのVol.1はもう埋まったにゃ？",
+      "今日もお疲れ様にゃ！1本ゆっくり観るにゃ？",
+      "今年は何本観られるかなーにゃ！",
+      "迷ったらルーレット回してみてねにゃ！"
     ];
 
     // 初回起動時のサンプルデータ
@@ -1038,7 +1048,7 @@
       const randomQuote = guriguriQuotes[Math.floor(Math.random() * guriguriQuotes.length)];
       bubble.textContent = randomQuote;
       setTimeout(() => {
-        bubble.textContent = "いらっしゃい！";
+        bubble.textContent = "いらっしゃいにゃ！";
       }, 4000);
     }
 
@@ -1084,9 +1094,9 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div style="text-align:center; padding:30px 20px; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; gap:12px;">
+        container.innerHTML = `<div style="text-align:center; padding:30px 20px; color:#e4d4b7; display:flex; flex-direction:column; align-items:center; gap:12px;">
           <img src="room.JPG" alt="グリグリ" class="guriguri-big-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22147%22 height=%22147%22><circle cx=%2273.5%22 cy=%2273.5%22 r=%2273.5%22 fill=%22%23e5a93c%22/></svg>'">
-          <div>作品が見つかりません。<br><span style="font-size:11px;">右下の ＋ から登録してみてね！</span></div>
+          <div>作品が見つからないにゃ。<br><span style="font-size:11px;">右下の ＋ から登録してみてねにゃ！</span></div>
         </div>`;
         return;
       }
@@ -1359,7 +1369,7 @@
           div.style.fontSize = '12px';
           div.innerHTML = `
             <strong>${w.title}</strong> (${w.type === 'anime' ? 'アニメ' : w.type === 'movie' ? '映画' : 'ドラマ'})<br>
-            <span style="color: var(--primary);">📖 ${w.notebook || '未記入'}</span> | ${'★'.repeat(w.rating)}
+            <span style="color: var(--accent-red);">📖 ${w.notebook || '未記入'}</span> | ${'★'.repeat(w.rating)}
           `;
           worksContainer.appendChild(div);
         });
@@ -1377,8 +1387,8 @@
     function spinRoulette() {
       const todoWorks = works.filter(w => w.status === 'todo');
       if (todoWorks.length === 0) {
-        document.getElementById('wheel-display').textContent = '「観たい」が空っぽ！';
-        document.getElementById('roulette-speech').textContent = '「観たい」作品をリストに登録してみてね！';
+        document.getElementById('wheel-display').textContent = '「観たい」が空っぽにゃ！';
+        document.getElementById('roulette-speech').textContent = '「観たい」作品をリストに登録してみてねにゃ！';
         return;
       }
 
@@ -1388,7 +1398,7 @@
       const speech = document.getElementById('roulette-speech');
 
       btn.disabled = true;
-      speech.textContent = "どれにするか、ただいま選考中...！🍿";
+      speech.textContent = "どれにするか、ただいま選考中...にゃ！🍿";
 
       let count = 0;
       const duration = 25; // ループ回数
@@ -1406,7 +1416,7 @@
             <strong>${finalWork.type === 'movie' ? '映画' : finalWork.type === 'anime' ? 'アニメ' : 'ドラマ'}</strong> | 
             配信・劇場: ${finalWork.platform || '未定'} | ノート: ${finalWork.notebook || '未記入'}
           `;
-          speech.textContent = `「${finalWork.title}」に決まり！ 最高の1本になりますように！🎬`;
+          speech.textContent = `「${finalWork.title}」に決まりにゃ！ 最高の1本になりますようににゃ！🎬`;
           btn.disabled = false;
         }
       }, 80);
