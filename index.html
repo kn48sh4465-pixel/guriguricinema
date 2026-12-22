@@ -84,8 +84,8 @@
     }
 
     .guriguri-img {
-      width: 32px;
-      height: 32px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid var(--primary);
@@ -535,8 +535,8 @@
     }
 
     .guriguri-big-img {
-      width: 84px;
-      height: 84px;
+      width: 147px;
+      height: 147px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--primary);
@@ -734,7 +734,7 @@
       </div>
       <div class="guriguri-avatar-box" onclick="guriguriTalk()">
         <!-- イラストファイル名を指定 -->
-        <img src="cinema.JPG" alt="グリグリ" class="guriguri-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22><circle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23e5a93c%22/></svg>'">
+        <img src="cinema.JPG" alt="グリグリ" class="guriguri-img" id="header-guriguri-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22><circle cx=%2228%22 cy=%2228%22 r=%2228%22 fill=%22%23e5a93c%22/></svg>'">
         <div class="guriguri-bubble" id="guriguri-status">いらっしゃい！</div>
       </div>
     </div>
@@ -822,7 +822,7 @@
   <main id="tab-roulette" class="tab-content">
     <div class="roulette-box">
       <div class="roulette-guriguri">
-        <img src="cinema.JPG" alt="グリグリ" class="guriguri-big-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2284%22 height=%2284%22><circle cx=%2242%22 cy=%2242%22 r=%2242%22 fill=%22%23e5a93c%22/></svg>'">
+        <img src="cinema.JPG" alt="グリグリ" class="guriguri-big-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22147%22 height=%22147%22><circle cx=%2273.5%22 cy=%2273.5%22 r=%2273.5%22 fill=%22%23e5a93c%22/></svg>'">
         <div class="guriguri-speech" id="roulette-speech">
           「観たい」リストから、今日の1本をルーレットで選んじゃいます！
         </div>
@@ -1015,6 +1015,19 @@
       if (tabId === 'list') renderList();
     }
 
+    // ヘッダー画像の時間帯切り替え（21時以降〜翌4:59はroom.JPG）
+    function updateHeaderGuriguriImage() {
+      const hour = new Date().getHours();
+      const headerImg = document.getElementById('header-guriguri-img');
+      if (headerImg) {
+        if (hour >= 21 || hour < 5) {
+          headerImg.src = 'room.JPG';
+        } else {
+          headerImg.src = 'cinema.JPG';
+        }
+      }
+    }
+
     // グリグリをタップしたとき
     function guriguriTalk() {
       const bubble = document.getElementById('guriguri-status');
@@ -1067,8 +1080,9 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div style="text-align:center; padding:40px 20px; color:var(--text-muted);">
-          作品が見つかりません。<br><span style="font-size:11px;">右下の ＋ から登録してみてね！</span>
+        container.innerHTML = `<div style="text-align:center; padding:30px 20px; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; gap:12px;">
+          <img src="room.JPG" alt="グリグリ" class="guriguri-big-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22147%22 height=%22147%22><circle cx=%2273.5%22 cy=%2273.5%22 r=%2273.5%22 fill=%22%23e5a93c%22/></svg>'">
+          <div>作品が見つかりません。<br><span style="font-size:11px;">右下の ＋ から登録してみてね！</span></div>
         </div>`;
         return;
       }
@@ -1451,6 +1465,7 @@
 
     // 初回読み込み
     window.onload = () => {
+      updateHeaderGuriguriImage();
       updateStats();
       renderList();
     };
