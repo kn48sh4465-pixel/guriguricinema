@@ -1425,13 +1425,29 @@
 
     // 設定
     function exportData() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(works, null, 2));
-      const downloadAnchor = document.createElement('a');
-      downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", `my_archive_backup_${new Date().toISOString().split('T')[0]}.json`);
-      document.body.appendChild(downloadAnchor);
-      downloadAnchor.click();
-      downloadAnchor.remove();
+      const jsonText = JSON.stringify(works, null, 2);
+      const fileName = `my_archive_backup_${new Date().toISOString().split('T')[0]}.json`;
+
+      try {
+        const blob = new Blob([jsonText], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      } catch (e) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(jsonText).then(() => {
+            alert('ダウンロードできない環境のため、JSONをクリップボードにコピーしました。');
+          });
+        } else {
+          alert('エクスポートに失敗しました。Safariで開いてお試しください。');
+        }
+      }
     }
 
     function importData() {
