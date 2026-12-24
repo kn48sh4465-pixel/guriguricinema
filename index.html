@@ -755,9 +755,9 @@
     </div>
     <div class="quick-stats">
       <span>全 <strong id="stat-total">0</strong> 作品</span>
+      <span>視聴中 <strong id="stat-watching">0</strong></span>
       <span>完走 <strong id="stat-done">0</strong></span>
       <span>観たい <strong id="stat-todo">0</strong></span>
-      <span>ノート <strong id="stat-note-max">-</strong></span>
     </div>
   </header>
 
@@ -1056,16 +1056,9 @@
     // 統計更新
     function updateStats() {
       document.getElementById('stat-total').textContent = works.length;
+      document.getElementById('stat-watching').textContent = works.filter(w => w.status === 'watching').length;
       document.getElementById('stat-done').textContent = works.filter(w => w.status === 'done').length;
       document.getElementById('stat-todo').textContent = works.filter(w => w.status === 'todo').length;
-
-      // ノートの最大巻数
-      const notebookValues = works.map(w => w.notebook).filter(n => n && n !== '未記入');
-      if (notebookValues.length > 0) {
-        document.getElementById('stat-note-max').textContent = notebookValues[notebookValues.length - 1];
-      } else {
-        document.getElementById('stat-note-max').textContent = '-';
-      }
     }
 
     // リスト描画
